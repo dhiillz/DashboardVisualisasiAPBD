@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualisasi Data APBD</title>
+<style>
+  :root{--navy:#10243e;--blue:#1f6feb;--bg:#f3f5f9;--card:#fff;--text:#1c2430;--muted:#66728a;--line:#e2e7ef}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+  aside{width:250px;background:var(--navy);color:#fff;padding:62px 14px 24px;flex-shrink:0}
+  aside h1{font-size:18px;padding:0 10px 4px}
+  aside p{font-size:12px;color:#9fb0c9;padding:0 10px 20px}
+  nav a{display:block;color:#cdd8ea;text-decoration:none;padding:11px 12px;border-radius:8px;margin-bottom:4px;font-size:14px}
+  nav a:hover{background:#1b3558}
+  nav a.active{background:var(--blue);color:#fff;font-weight:600}
+  main{flex:1;padding:28px;min-width:0}
+  .page{display:none}
+  .page.active{display:block}
+  h2{font-size:22px;margin-bottom:4px}
+  .desc{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .viz{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto}
+  .viz tableau-viz{display:block;width:100%;height:850px}
+  .kosong{height:420px;border:2px dashed #b9c4d6;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);gap:8px}
+  .kosong code{background:var(--bg);padding:3px 8px;border-radius:5px;font-size:13px}
+  #tombol{position:fixed;top:10px;left:10px;z-index:10;background:var(--blue);color:#fff;border:0;border-radius:8px;width:38px;height:38px;font-size:18px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  main{padding:58px 12px 16px}
+  body.penuh aside{display:none}
+  .viz{padding:0;overflow:auto}
+  footer{margin-top:24px;font-size:12px;color:var(--muted);text-align:center}
+  @media (max-width:760px){
+    body{flex-direction:column}
+    aside{width:100%;padding:16px 12px}
+    aside p{padding-bottom:10px}
+    nav{display:flex;overflow-x:auto;gap:6px}
+    nav a{white-space:nowrap;margin:0}
+    main{padding:12px}
+    aside{padding-top:16px}
+    body.penuh main{padding-top:12px}
+    .viz tableau-viz{height:560px}
+  }
+  /* Halaman fakta: Tableau menempel penuh tanpa jarak dan bingkai */
+  body.fakta main{padding:0}
+  body.fakta .viz{border:0;border-radius:0;padding:0}
+  body.fakta footer{display:none}
+  body.fakta aside{padding-top:24px}
+  /* Tombol menu: tab tipis di tepi kiri agar tidak menutupi judul */
+  #tombol{top:50%;left:0;width:20px;height:56px;font-size:13px;border-radius:0 8px 8px 0;opacity:.6}
+  #tombol:hover{opacity:1}
+  aside{padding-left:24px}
+  main{padding-top:24px}
+  body.fakta main{padding-top:0}
+</style>
+<!-- Tableau Embedding API (untuk Tableau Public) -->
+<script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</head>
+<body>
+
+<button id="tombol" type="button" title="Sembunyikan/tampilkan menu" aria-label="Sembunyikan atau tampilkan menu">☰</button>
+
+<aside>
+  <h1>Data APBD</h1>
+  <p>Visualisasi Data Keuangan Daerah</p>
+  <nav>
+    <a href="#dashboard">Dashboard Utama</a>
+    <a href="#pembiayaan">Fakta Pembiayaan APBD</a>
+    <a href="#belanja">Belanja APBD</a>
+    <a href="#pendapatan">Pendapatan APBD</a>
+  </nav>
+</aside>
+
+<main>
+  <section class="page" id="dashboard">
+    <div class="viz" data-viz="dashboard"></div>
+  </section>
+
+  <section class="page" id="pembiayaan">
+    <div class="viz" data-viz="pembiayaan"></div>
+  </section>
+
+  <section class="page" id="belanja">
+    <div class="viz" data-viz="belanja"></div>
+  </section>
+
+  <section class="page" id="pendapatan">
+    <div class="viz" data-viz="pendapatan"></div>
+  </section>
+
+  <footer>Sumber data: (isi sumber data kamu) · Dibuat dengan Tableau</footer>
+</main>
+
+<script>
+  // ====== ISI BAGIAN INI SAJA ======
+  // Tempel link dari Tableau Public di antara tanda kutip.
+  const LINK = {
+    dashboard:  "https://public.tableau.com/views/VisualisasiGabunganPendapatanBelanjaPembiayaan_17979571549880/Dashboard4",
+    pembiayaan: "https://public.tableau.com/views/VisualisasiFaktaPembiayaan/DashboardPembiayaan",
+    belanja:    "https://public.tableau.com/views/VisualisasiFaktaBelanjaDashboard/DashboardBelanja",
+    pendapatan: "https://public.tableau.com/views/VisualisasiFaktaPendapatanDashboard_17979530610100/DashboardPendapatan"
+  };
+  // =================================
+
+  // Mengubah link profil Tableau Public menjadi link embed
+  function rapikan(url) {
+    const bersih = url.trim().split("?")[0];
+    const cocok = bersih.match(/public\.tableau\.com\/app\/profile\/[^/]+\/viz\/([^/]+)\/([^/]+)/);
+    return cocok ? `https://public.tableau.com/views/${cocok[1]}/${cocok[2]}` : bersih;
+  }
+
+  // Grafik baru dimuat saat halamannya dibuka, supaya ukurannya pas
+  function muatViz(nama) {
+    const kotak = document.querySelector(`[data-viz="${nama}"]`);
+    if (!kotak || kotak.children.length) return;
+    if (!LINK[nama].trim()) {
+      kotak.innerHTML = `<div class="kosong"><b>Grafik Tableau belum dipasang</b>
+        <span>Buka file HTML ini, lalu isi <code>LINK.${nama}</code></span></div>`;
+      return;
+    }
+    const viz = document.createElement("tableau-viz");
+    viz.setAttribute("src", rapikan(LINK[nama]));
+    viz.setAttribute("toolbar", "bottom");
+    viz.setAttribute("hide-tabs", "");
+    viz.addEventListener("firstinteractive", () => {
+      // Simpan ukuran asli dashboard, lalu paskan ke lebar layar
+      const ukuran = viz.workbook.activeSheet.size.maxSize;
+      if (!ukuran) return; // ukuran "Automatic" sudah mengikuti layar
+      viz.dataset.lebar = ukuran.width;
+      viz.dataset.tinggi = ukuran.height;
+      viz.setAttribute("width", ukuran.width);
+      viz.setAttribute("height", ukuran.height + 30); // 30 = toolbar
+      paskan();
+    });
+    kotak.appendChild(viz);
+  }
+
+  // Memperbesar/memperkecil dashboard agar tampil utuh selebar halaman
+  function paskan() {
+    document.querySelectorAll(".page.active tableau-viz[data-lebar]").forEach(viz => {
+      const lebar = Number(viz.dataset.lebar);
+      const tinggi = Number(viz.dataset.tinggi) + 30;
+      const kotak = viz.parentElement;
+      const skala = (kotak.clientWidth) / lebar;
+      viz.style.width = lebar + "px";
+      viz.style.height = tinggi + "px";
+      viz.style.transformOrigin = "0 0";
+      viz.style.transform = `scale(${skala})`;
+      kotak.style.height = (tinggi * skala) + "px";
+      kotak.style.overflow = "hidden";
+    });
+  }
+
+  document.getElementById("tombol").addEventListener("click", () => {
+    document.body.classList.toggle("penuh");
+    paskan();
+  });
+  window.addEventListener("resize", paskan);
+
+  function bukaHalaman() {
+    let nama = location.hash.slice(1);
+    if (!["pembiayaan", "belanja", "pendapatan"].includes(nama)) nama = "dashboard";
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === nama));
+    document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.hash === "#" + nama));
+    document.body.classList.add("fakta");
+    muatViz(nama);
+    paskan();
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", bukaHalaman);
+  bukaHalaman();
+</script>
+</body>
+</html>
