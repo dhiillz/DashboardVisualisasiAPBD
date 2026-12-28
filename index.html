@@ -50,6 +50,73 @@
   aside{padding-left:24px}
   main{padding-top:24px}
   body.fakta main{padding-top:0}
+  /* Analisis dan insight di bawah dashboard */
+  .insight{padding:28px 32px 8px;font-size:15px;line-height:1.6}
+  .sorot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:36px;align-items:center;background:var(--navy);color:#fff;border-radius:14px;padding:32px 36px}
+  .angka strong{display:block;font-size:clamp(24px,2vw,34px);line-height:1.15;letter-spacing:-.02em;white-space:nowrap}
+  .angka.pendek strong{font-size:56px}
+  .angka span{display:block;margin-top:8px;color:#b9c7dc}
+  .sorot h2{font-size:21px;margin-bottom:6px}
+  .sorot p{color:#cdd8ea}
+  .temuan{margin-top:10px}
+  .temuan b{display:block;font-size:13px;color:#2f5f94}
+  .sorot .temuan{color:#fff}
+  .sorot .temuan b{color:#8fb8ee}
+  .tiga{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:18px;padding-top:16px;border-top:1px solid #2c4568}
+  .tiga dt{font-size:13px;color:#b9c7dc}
+  .tiga dd{font-size:15px;font-weight:600}
+  .kartu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+  .kartu{display:flex;flex-direction:column;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 26px}
+  .kartu.lebar{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:36px;align-items:center}
+  .kartu h3{font-size:18px;line-height:1.35;color:var(--text);margin-bottom:4px}
+  .kartu .ket{color:var(--muted)}
+  .grafik{position:relative;min-width:0}
+  .grafik svg{display:block;width:100%;height:auto;overflow:visible}
+  .grafik svg text{font:12px "Segoe UI",Arial,sans-serif;fill:#5a667d}
+  .grafik svg text.nilai{font-weight:600;fill:var(--text)}
+  .judul-kecil{font-size:13px;font-weight:600;margin-bottom:4px}
+  .judul-kecil+*{margin-bottom:14px}
+  .legenda{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:#5a667d;margin-bottom:10px}
+  .legenda i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .baris{display:grid;grid-template-columns:var(--kol,104px) 1fr 82px;gap:12px;align-items:center;font-size:14px;padding:5px 0}
+  .baris b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+  .panjang .baris{grid-template-columns:var(--kol) 1fr auto}
+  .panjang b{min-width:166px}
+  .rel{height:14px}
+  .besar .baris{padding:9px 0}
+  .besar .rel{height:26px}
+  .rel i{display:block;height:100%;width:var(--w);border-radius:0 4px 4px 0;transform-origin:left}
+  .tumpuk{margin-bottom:16px}
+  .tumpuk:last-child{margin-bottom:0}
+  .tumpuk div{display:flex;gap:2px}
+  .tumpuk span{font-size:13px;min-width:0}
+  .tumpuk span i{display:block;height:16px;margin-bottom:3px;transform-origin:left}
+  .tumpuk span:first-child i{border-radius:4px 0 0 4px}
+  .tumpuk span:last-child i{border-radius:0 4px 4px 0}
+  .juara{display:grid;gap:10px;list-style:none}
+  .juara li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+  .juara span{color:#5a667d}
+  .tip{position:absolute;z-index:3;pointer-events:none;background:var(--navy);color:#fff;border-radius:8px;padding:8px 11px;font-size:13px;line-height:1.5;white-space:nowrap;transform:translate(-50%,-100%);display:none}
+  @media (prefers-reduced-motion:no-preference){
+    .rel i,.tumpuk span i{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+    .grafik.tunggu .rel i,.grafik.tunggu .tumpuk span i{transform:scaleX(0)}
+  }
+  body.fakta footer{display:block;padding:0 32px 24px}
+  footer a{color:inherit}
+  #keinsight{position:fixed;right:24px;bottom:24px;z-index:10;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:11px 16px;font:600 14px "Segoe UI",Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+  #keinsight.sembunyi{display:none}
+  @media (max-width:1000px){
+    .kartu-grid,.kartu.lebar,.sorot{grid-template-columns:minmax(0,1fr)}
+    .sorot,.kartu.lebar{gap:20px}
+  }
+  @media (max-width:760px){
+    .insight{padding:18px 14px 8px}
+    .sorot,.kartu{padding:22px 20px}
+    .angka strong{font-size:25px}
+    .panjang .baris{grid-template-columns:1fr auto;gap:2px 12px}
+    .panjang .rel{grid-column:1/-1;grid-row:2}
+    .tumpuk span{font-size:11.5px}
+  }
 </style>
 <!-- Tableau Embedding API (untuk Tableau Public) -->
 <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
@@ -57,6 +124,8 @@
 <body>
 
 <button id="tombol" type="button" title="Sembunyikan/tampilkan menu" aria-label="Sembunyikan atau tampilkan menu">☰</button>
+
+<button id="keinsight" type="button">Lihat Analisis ↓</button>
 
 <aside>
   <h1>Data APBD</h1>
@@ -72,21 +141,169 @@
 <main>
   <section class="page" id="dashboard">
     <div class="viz" data-viz="dashboard"></div>
+    <div class="insight">
+      <header class="sorot">
+        <div class="angka pendek"><strong>98%</strong><span>pendapatan daerah dipakai untuk belanja</span></div>
+        <div class="sorot-teks">
+          <h2>Analisis dan Insight Dashboard Utama</h2>
+          <p>Menampilkan jumlah keseluruhan dari ketiga fakta APBD selama 2007 sampai 2018.</p>
+          <p class="temuan"><b>Insight</b>Total pendapatan daerah Rp8.030,39 triliun dan total belanja Rp7.875,68 triliun, jadi sekitar 98% pendapatan dipakai untuk belanja. Pembiayaan jauh lebih kecil, yaitu Rp32,42 triliun.</p>
+          <dl class="tiga"><div><dt>Pendapatan</dt><dd>Rp8.030.390.451.922.200</dd></div><div><dt>Belanja</dt><dd>Rp7.875.675.226.273.997</dd></div><div><dt>Pembiayaan</dt><dd>Rp32.423.927.563.216</dd></div></dl>
+        </div>
+      </header>
+      <div class="kartu-grid">
+        <article class="kartu lebar">
+          <div class="teks">
+            <h3>Pendapatan, Belanja, dan Pembiayaan Berdasarkan Tahun</h3>
+            <p class="ket">Membandingkan ketiga fakta setiap tahun. Di dashboard, pendapatan dan belanja dibaca dari sumbu kiri, sedangkan pembiayaan dari sumbu kanan karena nilainya jauh lebih kecil.</p>
+            <p class="temuan"><b>Insight</b>Pendapatan dan belanja naik bersama setiap tahun dan nilainya hampir sama. Belanja sempat lebih besar dari pendapatan di 2007, 2009, dan 2015. Pembiayaan polanya berbeda karena naik turun, dengan nilai tertinggi di 2017.</p>
+          </div>
+          <div class="grafik" data-grafik="tahun" data-fakta="dashboard"></div>
+        </article>
+        <article class="kartu ">
+          <div class="teks">
+            <h3>Persentase Berdasarkan Jenis Pemerintahan</h3>
+            <p class="ket">Menunjukkan pembagian pendapatan, belanja, dan pembiayaan antara kabupaten, kota, dan provinsi.</p>
+            <p class="temuan"><b>Insight</b>Kabupaten selalu paling besar, yaitu 58,81% dari pendapatan, 59,42% dari belanja, dan 62,43% dari pembiayaan. Provinsi di urutan kedua dan kota paling kecil di ketiganya.</p>
+          </div>
+          <div class="grafik" data-grafik="persen" data-fakta="dashboard"></div>
+        </article>
+        <article class="kartu ">
+          <div class="teks">
+            <h3>Peta Berdasarkan Daerah</h3>
+            <p class="ket">Menunjukkan sebaran nilai di setiap provinsi. Semakin gelap warnanya, semakin besar nilainya.</p>
+            <p class="temuan"><b>Insight</b>Pendapatan dan belanja paling besar ada di Jawa Barat dan Jawa Timur. Pembiayaan berbeda, karena yang paling besar justru Sumatera Selatan.</p>
+          </div>
+          <div class="grafik" data-grafik="daerah" data-fakta="dashboard"></div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section class="page" id="pembiayaan">
     <div class="viz" data-viz="pembiayaan"></div>
+    <div class="insight">
+      <header class="sorot">
+        <div class="angka"><strong>Rp32.423.927.563.216</strong><span>total pembiayaan selama 2007–2018</span></div>
+        <div class="sorot-teks">
+          <h2>Analisis dan Insight Pembiayaan</h2>
+          <p>Menampilkan jumlah pembayaran pokok utang semua daerah selama 2007 sampai 2018.</p>
+          <p class="temuan"><b>Insight</b>Totalnya sekitar Rp32,42 triliun. Jumlah ini hanya sekitar 0,4% dari total belanja, jadi pembayaran pokok utang termasuk kecil di dalam APBD.</p>
+          
+        </div>
+      </header>
+      <div class="kartu-grid">
+        <article class="kartu lebar">
+          <div class="teks">
+            <h3>Total Pembiayaan Berdasarkan Tahun</h3>
+            <p class="ket">Menunjukkan perubahan nilai pembiayaan dari tahun ke tahun.</p>
+            <p class="temuan"><b>Insight</b>Nilainya naik turun, tidak naik terus seperti pendapatan dan belanja. Paling rendah di 2008 yaitu Rp1,44 triliun dan paling tinggi di 2017 yaitu Rp4,64 triliun, lalu turun lagi menjadi Rp3,04 triliun di 2018.</p>
+          </div>
+          <div class="grafik" data-grafik="tahun" data-fakta="pembiayaan"></div>
+        </article>
+        <article class="kartu ">
+          <div class="teks">
+            <h3>Persentase Berdasarkan Jenis Pemerintahan</h3>
+            <p class="ket">Menunjukkan pembagian pembiayaan antara kabupaten, kota, dan provinsi.</p>
+            <p class="temuan"><b>Insight</b>Kabupaten paling besar dengan 62,43%, lalu provinsi 24,17% dan kota 13,40%.</p>
+          </div>
+          <div class="grafik" data-grafik="persen" data-fakta="pembiayaan"></div>
+        </article>
+        <article class="kartu ">
+          <div class="teks">
+            <h3>Total Pembiayaan Berdasarkan Daerah</h3>
+            <p class="ket">Menunjukkan sebaran pembiayaan di setiap provinsi. Semakin gelap warnanya, semakin besar nilainya.</p>
+            <p class="temuan"><b>Insight</b>Sumatera Selatan paling besar dengan Rp8,38 triliun, sekitar seperempat dari total semua daerah. Setelah itu Papua dengan Rp3,25 triliun. Jawa Barat yang pendapatannya besar hanya Rp1,30 triliun.</p>
+          </div>
+          <div class="grafik" data-grafik="daerah" data-fakta="pembiayaan"></div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section class="page" id="belanja">
     <div class="viz" data-viz="belanja"></div>
+    <div class="insight">
+      <header class="sorot">
+        <div class="angka"><strong>Rp7.875.675.226.273.997</strong><span>total belanja selama 2007–2018</span></div>
+        <div class="sorot-teks">
+          <h2>Analisis dan Insight Belanja</h2>
+          <p>Menampilkan jumlah belanja semua daerah selama 2007 sampai 2018.</p>
+          <p class="temuan"><b>Insight</b>Totalnya sekitar Rp7.875,68 triliun. Kalau dibandingkan dengan pendapatan, sekitar 98% pendapatan daerah habis untuk belanja.</p>
+          
+        </div>
+      </header>
+      <div class="kartu-grid">
+        <article class="kartu lebar">
+          <div class="teks">
+            <h3>Total Belanja Berdasarkan Tahun</h3>
+            <p class="ket">Menunjukkan perubahan nilai belanja dari tahun ke tahun.</p>
+            <p class="temuan"><b>Insight</b>Belanja naik setiap tahun, dari Rp285,45 triliun di 2007 menjadi Rp1.053,32 triliun di 2018. Kenaikan paling besar terjadi di 2011 yaitu 23,8%. Polanya mirip dengan pendapatan.</p>
+          </div>
+          <div class="grafik" data-grafik="tahun" data-fakta="belanja"></div>
+        </article>
+        <article class="kartu ">
+          <div class="teks">
+            <h3>Persentase Berdasarkan Jenis Pemerintahan</h3>
+            <p class="ket">Menunjukkan pembagian belanja antara kabupaten, kota, dan provinsi.</p>
+            <p class="temuan"><b>Insight</b>Kabupaten paling besar dengan 59,42%, lalu provinsi 26,75% dan kota 13,83%.</p>
+          </div>
+          <div class="grafik" data-grafik="persen" data-fakta="belanja"></div>
+        </article>
+        <article class="kartu ">
+          <div class="teks">
+            <h3>Total Belanja Berdasarkan Daerah</h3>
+            <p class="ket">Menunjukkan sebaran belanja di setiap provinsi. Semakin gelap warnanya, semakin besar nilainya.</p>
+            <p class="temuan"><b>Insight</b>Jawa Barat dan Jawa Timur paling besar. Di luar Jawa, yang besar adalah Sumatera Utara (Rp400,00 triliun) dan Papua (Rp389,23 triliun). Kalimantan Utara belanjanya Rp77,51 triliun, sedikit lebih besar dari pendapatannya.</p>
+          </div>
+          <div class="grafik" data-grafik="daerah" data-fakta="belanja"></div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <section class="page" id="pendapatan">
     <div class="viz" data-viz="pendapatan"></div>
+    <div class="insight">
+      <header class="sorot">
+        <div class="angka"><strong>Rp8.030.390.451.922.200</strong><span>total pendapatan selama 2007–2018</span></div>
+        <div class="sorot-teks">
+          <h2>Analisis dan Insight Pendapatan</h2>
+          <p>Menampilkan jumlah pendapatan semua daerah selama 2007 sampai 2018.</p>
+          <p class="temuan"><b>Insight</b>Totalnya sekitar Rp8.030,39 triliun, lebih besar sekitar Rp154,72 triliun dari total belanja.</p>
+          
+        </div>
+      </header>
+      <div class="kartu-grid">
+        <article class="kartu lebar">
+          <div class="teks">
+            <h3>Total Pendapatan Berdasarkan Tahun</h3>
+            <p class="ket">Menunjukkan perubahan nilai pendapatan dari tahun ke tahun.</p>
+            <p class="temuan"><b>Insight</b>Pendapatan naik setiap tahun, dari Rp280,33 triliun di 2007 menjadi Rp1.067,34 triliun di 2018 atau hampir 4 kali lipat. Tapi kenaikannya makin kecil, dari 28,5% di 2008 menjadi hanya 3,2% di 2018.</p>
+          </div>
+          <div class="grafik" data-grafik="tahun" data-fakta="pendapatan"></div>
+        </article>
+        <article class="kartu ">
+          <div class="teks">
+            <h3>Persentase Berdasarkan Jenis Pemerintahan</h3>
+            <p class="ket">Menunjukkan pembagian pendapatan antara kabupaten, kota, dan provinsi.</p>
+            <p class="temuan"><b>Insight</b>Kabupaten paling besar dengan 58,81%, lalu provinsi 27,45% dan kota 13,74%. Kabupaten paling besar karena jumlahnya memang jauh lebih banyak.</p>
+          </div>
+          <div class="grafik" data-grafik="persen" data-fakta="pendapatan"></div>
+        </article>
+        <article class="kartu ">
+          <div class="teks">
+            <h3>Total Pendapatan Berdasarkan Daerah</h3>
+            <p class="ket">Menunjukkan sebaran pendapatan di setiap provinsi. Semakin gelap warnanya, semakin besar nilainya.</p>
+            <p class="temuan"><b>Insight</b>Jawa Barat dan Jawa Timur paling besar. Di luar Jawa, Papua termasuk besar dengan Rp400,81 triliun. Kalimantan Utara termasuk yang kecil, yaitu Rp77,05 triliun.</p>
+          </div>
+          <div class="grafik" data-grafik="daerah" data-fakta="pendapatan"></div>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <footer>Sumber data: (isi sumber data kamu) · Dibuat dengan Tableau</footer>
+  <footer>Sumber data: <a href="https://www.kaggle.com/datasets/singgiho/apbd-pemerintah-daerah" target="_blank" rel="noopener">APBD Pemerintah Daerah (Kaggle)</a>, 2007–2018 · Dibuat dengan Tableau</footer>
 </main>
 
 <script>
@@ -147,13 +364,108 @@
       kotak.style.height = (tinggi * skala) + "px";
       kotak.style.overflow = "hidden";
     });
+    cekTombol();
   }
 
   document.getElementById("tombol").addEventListener("click", () => {
     document.body.classList.toggle("penuh");
     paskan();
+    gambar(document.querySelector(".page.active").id);
   });
-  window.addEventListener("resize", paskan);
+  window.addEventListener("resize", () => {
+    paskan();
+    gambar(document.querySelector(".page.active").id);
+  });
+
+  // Tombol menuju bagian analisis; hilang saat analisis sudah terlihat
+  const tombolInsight = document.getElementById("keinsight");
+  const insightAktif = () => document.querySelector(".page.active .insight");
+  function cekTombol() {
+    tombolInsight.classList.toggle("sembunyi", insightAktif().getBoundingClientRect().top < window.innerHeight - 80);
+  }
+  tombolInsight.addEventListener("click", () => insightAktif().scrollIntoView({ behavior: "smooth" }));
+  window.addEventListener("scroll", cekTombol);
+
+  // ====== GRAFIK KECIL DI BAGIAN ANALISIS (nilai dalam rupiah, sama dengan di dashboard) ======
+  const TAHUN = { pendapatan: [280334574539368, 360179756000000, 377498270629287, 430879081000000, 526452662000000, 623247235000000, 700696983753545, 802534254000000, 866025021000000, 961277544000000, 1033929823000000, 1067335247000000],
+                  belanja: [285454640037599, 351367188717810, 377866930686984, 403215503077713, 499311971000000, 595641324000000, 688958953339340, 766479777414551, 877968458000000, 960871877000000, 1015219498000000, 1053319105000000],
+                  pembiayaan: [1797321621444, 1442763651804, 2345999590713, 3127259330823, 3274491117971, 2397045878330, 2182297460784, 2131068743661, 2312029601955, 3730085827656, 4639593991130, 3043970746944] };
+  const PERSEN = { pendapatan: [58.81, 13.74, 27.45], belanja: [59.42, 13.83, 26.75], pembiayaan: [62.43, 13.40, 24.17] };
+  const DAERAH = {
+    pendapatan: [["Sumatera Utara", 407008738667971], ["Papua", 400814378000000], ["Kalimantan Timur", 327063821841823], ["Sumatera Selatan", 280347235797091], ["Kalimantan Utara", 77051535000000]],
+    belanja: [["Jawa Timur", 857024485000000], ["Sumatera Utara", 400003572180144], ["Papua", 389232266000000], ["Riau", 290471156000000], ["Kalimantan Utara", 77505285449584]],
+    pembiayaan: [["Sumatera Selatan", 8380122826371], ["Papua", 3251022181535], ["Papua Barat", 1594242930837], ["Jawa Barat", 1302169215538], ["Kalimantan Timur", 1212343516406]] };
+  const JENIS = ["Kabupaten", "Kota", "Provinsi"], WARNA_JENIS = ["#4E79A7", "#F28E2B", "#E15759"];
+  const WARNA = { pendapatan: "#F28E2B", belanja: "#E15759", pembiayaan: "#4E79A7" };
+  const NAMA = { pendapatan: "Pendapatan", belanja: "Belanja", pembiayaan: "Pembiayaan" };
+  const rp = n => "Rp" + n.toLocaleString("id-ID");
+  const pr = n => n.toLocaleString("id-ID", { minimumFractionDigits: 2 }) + "%";
+  const legenda = isi => `<div class="legenda">${isi.map(([n, w]) => `<span><i style="background:${w}"></i>${n}</span>`).join("")}</div>`;
+
+  function garis(wadah, seri, maks, langkah, tinggi, warna = WARNA) {
+    const L = wadah.clientWidth || 600, kiri = 48, kanan = 14, atas = 36, bawah = 26;
+    const x = i => kiri + i * (L - kiri - kanan) / 11, y = v => atas + (1 - v / 1e12 / maks) * (tinggi - atas - bawah);
+    let g = `<text x="0" y="11">Triliun rupiah</text>`;
+    for (let v = 0; v <= maks; v += langkah) g += `<line x1="${kiri}" x2="${L - kanan}" y1="${y(v * 1e12)}" y2="${y(v * 1e12)}" stroke="${v ? "#e8ecf2" : "#b9c4d6"}"/><text x="${kiri - 8}" y="${y(v * 1e12) + 4}" text-anchor="end">${v.toLocaleString("id-ID")}</text>`;
+    for (let i = 0; i < 12; i++) if (L > 480 || i % 2 === 1) g += `<text x="${x(i)}" y="${tinggi - 6}" text-anchor="middle">${2007 + i}</text>`;
+    seri.forEach(s => {
+      const d = TAHUN[s];
+      g += `<polyline points="${d.map((v, i) => x(i) + "," + y(v)).join(" ")}" fill="none" stroke="${warna[s]}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+      g += d.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${warna[s]}" stroke="#fff" stroke-width="2"/>`).join("");
+      if (seri.length === 1) {
+        const p = d.indexOf(Math.max(...d));
+        g += `<text class="nilai" x="${Math.min(x(p) + 64, L)}" y="${y(d[p]) - 12}" text-anchor="end">${rp(d[p])}</text>`;
+      }
+    });
+    g += `<line class="pandu" y1="${atas}" y2="${tinggi - bawah}" stroke="#8a97ad" visibility="hidden"/>`;
+    const kotak = document.createElement("div");
+    kotak.style.position = "relative";
+    kotak.innerHTML = `<svg viewBox="0 0 ${L} ${tinggi}" role="img" aria-label="Grafik garis ${seri.map(s => NAMA[s]).join(" dan ")} 2007 sampai 2018">${g}</svg><div class="tip"></div>`;
+    wadah.appendChild(kotak);
+    const svg = kotak.firstChild, tip = kotak.lastChild, pandu = svg.querySelector(".pandu");
+    svg.addEventListener("pointermove", e => {
+      const k = svg.getBoundingClientRect(), sk = k.width / L;
+      const i = Math.max(0, Math.min(11, Math.round(((e.clientX - k.left) / sk - kiri) / ((L - kiri - kanan) / 11))));
+      pandu.setAttribute("x1", x(i)); pandu.setAttribute("x2", x(i)); pandu.setAttribute("visibility", "visible");
+      tip.innerHTML = `<b>${2007 + i}</b>` + seri.map(s => `<br>${NAMA[s]}: ${rp(TAHUN[s][i])}`).join("");
+      tip.style.display = "block";
+      tip.style.left = Math.max(tip.offsetWidth / 2, Math.min(k.width - tip.offsetWidth / 2, x(i) * sk)) + "px";
+      tip.style.top = Math.min(...seri.map(s => y(TAHUN[s][i]))) * sk - 14 + "px";
+    });
+    svg.addEventListener("pointerleave", () => { tip.style.display = "none"; pandu.setAttribute("visibility", "hidden"); });
+  }
+
+  const batang = (isi, format, warna, kol, nil) => { const m = Math.max(...isi.map(d => d[1]));
+    return `<div class="batang${nil ? " panjang" : ""}" style="--kol:${kol}">` + isi.map(([n, v], i) => `<div class="baris"><span>${n}</span><div class="rel"><i style="--w:${v / m * 100}%;background:${warna[i] || warna[0]}"></i></div><b>${format(v)}</b></div>`).join("") + "</div>"; };
+
+  const pantau = new IntersectionObserver(daftar => daftar.forEach(d => {
+    if (d.isIntersecting) { d.target.classList.remove("tunggu"); pantau.unobserve(d.target); }
+  }), { threshold: .3 });
+
+  function gambar(halaman) {
+    document.querySelectorAll(`#${halaman} .grafik`).forEach(w => {
+      const f = w.dataset.fakta, pertama = !w.childElementCount;
+      w.innerHTML = "";
+      if (w.dataset.grafik === "tahun") {
+        if (f === "dashboard") {
+          w.innerHTML = legenda([["Pendapatan", WARNA.pendapatan], ["Belanja", WARNA.belanja]]);
+          garis(w, ["pendapatan", "belanja"], 1200, 400, 225);
+          w.insertAdjacentHTML("beforeend", `<div style="margin-top:14px">${legenda([["Pembiayaan", WARNA.pembiayaan]])}</div>`);
+          garis(w, ["pembiayaan"], 6, 2, 165);
+        } else f === "pembiayaan" ? garis(w, [f], 6, 2, 270) : garis(w, [f], 1200, 300, 270, { [f]: "#4E79A7" });
+        return;
+      }
+      if (w.dataset.grafik === "persen") {
+        w.classList.toggle("besar", f !== "dashboard");
+        w.innerHTML = f !== "dashboard" ? batang(JENIS.map((n, i) => [n, PERSEN[f][i]]), pr, WARNA_JENIS, "86px")
+          : legenda(JENIS.map((n, i) => [n, WARNA_JENIS[i]])) + Object.keys(NAMA).map(k => `<div class="tumpuk"><p class="judul-kecil">${NAMA[k]}</p><div>${PERSEN[k].map((v, i) => `<span style="flex:${v} 1 0"><i style="background:${WARNA_JENIS[i]}"></i>${pr(v)}</span>`).join("")}</div></div>`).join("");
+      } else {
+        w.innerHTML = f !== "dashboard" ? `<p class="judul-kecil">Nilai beberapa provinsi${f === "pendapatan" ? " di luar Jawa" : ""}</p>` + batang(DAERAH[f], rp, ["#4E79A7"], "118px", true)
+          : `<p class="judul-kecil">Daerah dengan nilai terbesar</p><ul class="juara"><li><span>Pendapatan</span><b>Jawa Barat dan Jawa Timur</b></li><li><span>Belanja</span><b>Jawa Barat dan Jawa Timur</b></li><li><span>Pembiayaan</span><b>Sumatera Selatan</b></li></ul>`;
+      }
+      if (pertama) { w.classList.add("tunggu"); pantau.observe(w); }
+    });
+  }
 
   function bukaHalaman() {
     let nama = location.hash.slice(1);
@@ -162,8 +474,10 @@
     document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.hash === "#" + nama));
     document.body.classList.add("fakta");
     muatViz(nama);
+    gambar(nama);
     paskan();
     window.scrollTo(0, 0);
+    cekTombol();
   }
 
   window.addEventListener("hashchange", bukaHalaman);
